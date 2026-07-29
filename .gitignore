@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+data/*.csv
+results/*.csv
+results/analysis.json
+results/divergence_strategy_results.json
+results/pipeline_test.json
+results/strategy_results.json
+results/sweep_results.json
+results/test_run.json
+results/wfv_results.json
+.venv/
+venv/

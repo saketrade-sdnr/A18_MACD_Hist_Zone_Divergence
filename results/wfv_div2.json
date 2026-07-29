@@ -1,0 +1,226 @@
+{
+  "config": {
+    "sl_atr": 2.0,
+    "tp_atr": 6.0,
+    "min_divergence_bars": 2,
+    "min_zone_duration": 5
+  },
+  "data": {
+    "n_bars": 844216,
+    "start": "2016-10-27 02:35:00-04:00",
+    "end": "2025-12-31 23:55:00-05:00"
+  },
+  "full_sample": {
+    "n": 10512,
+    "wr": 0.6134893455098934,
+    "wr_pct": 61.34893455098934,
+    "pf": 1.1584104955508518,
+    "total_pnl_pts": 23684.590000000004,
+    "max_dd_pts": 2273.1400000000003,
+    "avg_win": 26.85666149790665,
+    "avg_loss": -36.79892197883338,
+    "sharpe": 13.199728035293115
+  },
+  "trades_sample": [
+    {
+      "entry_time": "2016-10-27 06:20:00-04:00",
+      "entry_price": 18185.0,
+      "side": "LONG",
+      "exit_time": "2016-10-27 06:30:00-04:00",
+      "exit_price": 18190.0,
+      "exit_reason": "ZONE_END",
+      "pnl": 5.0,
+      "bars_held": 2
+    },
+    {
+      "entry_time": "2016-10-27 12:30:00-04:00",
+      "entry_price": 18198.0,
+      "side": "LONG",
+      "exit_time": "2016-10-27 13:25:00-04:00",
+      "exit_price": 18221.0,
+      "exit_reason": "ZONE_END",
+      "pnl": 23.0,
+      "bars_held": 11
+    },
+    {
+      "entry_time": "2016-10-27 22:40:00-04:00",
+      "entry_price": 18179.0,
+      "side": "LONG",
+      "exit_time": "2016-10-28 01:30:00-04:00",
+      "exit_price": 18186.0,
+      "exit_reason": "ZONE_END",
+      "pnl": 7.0,
+      "bars_held": 4
+    },
+    {
+      "entry_time": "2016-10-28 10:45:00-04:00",
+      "entry_price": 18126.0,
+      "side": "LONG",
+      "exit_time": "2016-10-28 11:05:00-04:00",
+      "exit_price": 18127.0,
+      "exit_reason": "ZONE_END",
+      "pnl": 1.0,
+      "bars_held": 4
+    },
+    {
+      "entry_time": "2016-10-28 13:05:00-04:00",
+      "entry_price": 18159.0,
+      "side": "SHORT",
+      "exit_time": "2016-10-28 13:15:00-04:00",
+      "exit_price": 18155.0,
+      "exit_reason": "ZONE_END",
+      "pnl": 4.0,
+      "bars_held": 2
+    },
+    {
+      "entry_time": "2016-10-31 02:05:00-04:00",
+      "entry_price": 18146.0,
+      "side": "LONG",
+      "exit_time": "2016-10-31 02:30:00-04:00",
+      "exit_price": 18153.0,
+      "exit_reason": "ZONE_END",
+      "pnl": 7.0,
+      "bars_held": 5
+    },
+    {
+      "entry_time": "2016-10-31 04:10:00-04:00",
+      "entry_price": 18164.0,
+      "side": "SHORT",
+      "exit_time": "2016-10-31 04:40:00-04:00",
+      "exit_price": 18180.531471026272,
+      "exit_reason": "SL",
+      "pnl": -16.53,
+      "bars_held": 6
+    },
+    {
+      "entry_time": "2016-10-31 05:50:00-04:00",
+      "entry_price": 18208.0,
+      "side": "SHORT",
+      "exit_time": "2016-10-31 05:55:00-04:00",
+      "exit_price": 18203.0,
+      "exit_reason": "ZONE_END",
+      "pnl": 5.0,
+      "bars_held": 1
+    },
+    {
+      "entry_time": "2016-10-31 09:25:00-04:00",
+      "entry_price": 18211.0,
+      "side": "LONG",
+      "exit_time": "2016-10-31 09:55:00-04:00",
+      "exit_price": 18201.224791237757,
+      "exit_reason": "SL",
+      "pnl": -9.78,
+      "bars_held": 6
+    },
+    {
+      "entry_time": "2016-10-31 09:55:00-04:00",
+      "entry_price": 18208.0,
+      "side": "LONG",
+      "exit_time": "2016-10-31 10:00:00-04:00",
+      "exit_price": 18198.308847499968,
+      "exit_reason": "SL",
+      "pnl": -9.69,
+      "bars_held": 1
+    },
+    {
+      "entry_time": "2016-10-31 18:00:00-04:00",
+      "entry_price": 18183.0,
+      "side": "SHORT",
+      "exit_time": "2016-10-31 18:20:00-04:00",
+      "exit_price": 18163.0,
+      "exit_reason": "ZONE_END",
+      "pnl": 20.0,
+      "bars_held": 4
+    },
+    {
+      "entry_time": "2016-11-01 04:40:00-04:00",
+      "entry_price": 18194.0,
+      "side": "SHORT",
+      "exit_time": "2016-11-01 05:05:00-04:00",
+      "exit_price": 18197.0,
+      "exit_reason": "ZONE_END",
+      "pnl": -3.0,
+      "bars_held": 5
+    },
+    {
+      "entry_time": "2016-11-01 18:45:00-04:00",
+      "entry_price": 18057.0,
+      "side": "LONG",
+      "exit_time": "2016-11-01 19:05:00-04:00",
+      "exit_price": 18054.0,
+      "exit_reason": "ZONE_END",
+      "pnl": -3.0,
+      "bars_held": 4
+    },
+    {
+      "entry_time": "2016-11-01 20:10:00-04:00",
+      "entry_price": 17991.0,
+      "side": "LONG",
+      "exit_time": "2016-11-01 20:15:00-04:00",
+      "exit_price": 17959.01979772067,
+      "exit_reason": "SL",
+      "pnl": -31.98,
+      "bars_held": 1
+    },
+    {
+      "entry_time": "2016-11-02 04:35:00-04:00",
+      "entry_price": 17969.0,
+      "side": "LONG",
+      "exit_time": "2016-11-02 04:50:00-04:00",
+      "exit_price": 17967.0,
+      "exit_reason": "ZONE_END",
+      "pnl": -2.0,
+      "bars_held": 3
+    },
+    {
+      "entry_time": "2016-11-02 04:50:00-04:00",
+      "entry_price": 17968.0,
+      "side": "LONG",
+      "exit_time": "2016-11-02 05:00:00-04:00",
+      "exit_price": 17951.73937995377,
+      "exit_reason": "SL",
+      "pnl": -16.26,
+      "bars_held": 2
+    },
+    {
+      "entry_time": "2016-11-02 19:40:00-04:00",
+      "entry_price": 17970.0,
+      "side": "LONG",
+      "exit_time": "2016-11-02 19:55:00-04:00",
+      "exit_price": 17993.0,
+      "exit_reason": "ZONE_END",
+      "pnl": 23.0,
+      "bars_held": 3
+    },
+    {
+      "entry_time": "2016-11-03 05:35:00-04:00",
+      "entry_price": 17935.0,
+      "side": "LONG",
+      "exit_time": "2016-11-03 05:50:00-04:00",
+      "exit_price": 17945.0,
+      "exit_reason": "ZONE_END",
+      "pnl": 10.0,
+      "bars_held": 3
+    },
+    {
+      "entry_time": "2016-11-03 07:15:00-04:00",
+      "entry_price": 17951.0,
+      "side": "SHORT",
+      "exit_time": "2016-11-03 08:40:00-04:00",
+      "exit_price": 17955.0,
+      "exit_reason": "ZONE_END",
+      "pnl": -4.0,
+      "bars_held": 17
+    },
+    {
+      "entry_time": "2016-11-03 11:00:00-04:00",
+      "entry_price": 17961.0,
+      "side": "SHORT",
+      "exit_time": "2016-11-03 11:05:00-04:00",
+      "exit_price": 17953.0,
+      "exit_reason": "ZONE_END",
+      "pnl": 8.0,
+      "bars_held": 1
+    }
+  ]
+}
