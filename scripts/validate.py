@@ -27,7 +27,7 @@ def metrics(r):
     total = float(pnls.sum())
     eq = np.cumsum(pnls)
     dd = float((np.maximum.accumulate(eq) - eq).max())
-    sharpe = float(pnls.mean() / pnls.std() * np.sqrt(252 * 288)) if n > 1 and pnls.std() else 0
+    sharpe = float(pnls.mean() / pnls.std(ddof=1) * np.sqrt(252 * 288)) if n > 1 and pnls.std() else 0
     return dict(n=n, wr=f"{wr:.1%}", pf=round(pf, 2), pnl=round(total, 0),
                 dd=round(dd, 0), sharpe=round(sharpe, 2),
                 avg_win=round(float(wins.mean()), 1) if len(wins) else 0,

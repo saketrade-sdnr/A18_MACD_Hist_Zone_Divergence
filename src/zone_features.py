@@ -73,25 +73,30 @@ def detect_zone_end_events(
 ) -> list[dict[str, Any]]:
     events = []
     for i in range(1, len(histogram)):
-        crossed = (histogram[i] * histogram[i - 1]) < 0
-        if crossed:
-            prior_idx = i - 1
-            event: dict[str, Any] = {
-                "idx": prior_idx,
-                "zone_duration": zone_duration(histogram, prior_idx),
-                "zone_total_area": zone_total_area(histogram, prior_idx),
-                "divergence_sub_area": divergence_sub_area(
-                    price=price or histogram,  # fallback if price not provided
-                    histogram=histogram,
-                    current_idx=prior_idx,
-                ),
-                "prior_sign": 1 if histogram[prior_idx] > 0 else -1,
-            }
-            if atr is not None:
-                event["normalized_zone_area"] = normalized_zone_area(
-                    histogram, prior_idx, atr
-                )
-            events.append(event)
+        if histogram[i] == 0:
+            continue
+
+        last_nz = i - 1
+        while last_nz >= 0 and histogram[last_nz] == 0:
+            last_nz -= 1
+        if last_nz < 0 or histogram[i] * histogram[last_nz] >= 0:
+            continue
+
+        prior_idx = last_nz
+        event: dict[str, Any] = {
+            "idx": prior_idx,
+            "zone_duration": zone_duration(histogram, prior_idx),
+            "zone_total_area": zone_total_area(histogram, prior_idx),
+            "divergence_sub_area": divergence_sub_area(
+                price=price, histogram=histogram, current_idx=prior_idx
+            ) if price is not None else 0.0,
+            "prior_sign": 1 if histogram[prior_idx] > 0 else -1,
+        }
+        if atr is not None:
+            event["normalized_zone_area"] = normalized_zone_area(
+                histogram, prior_idx, atr
+            )
+        events.append(event)
     return events
 
 

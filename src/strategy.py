@@ -49,11 +49,16 @@ def detect_entry_signals(
 ) -> list[dict[str, Any]]:
     signals = []
     for i in range(1, len(hist)):
-        crossed = (hist[i] * hist[i - 1]) < 0
-        if not crossed:
+        if hist[i] == 0:
             continue
 
-        prior_idx = i - 1
+        last_nz = i - 1
+        while last_nz >= 0 and hist[last_nz] == 0:
+            last_nz -= 1
+        if last_nz < 0 or hist[i] * hist[last_nz] >= 0:
+            continue
+
+        prior_idx = last_nz
         dur = zone_duration(hist, prior_idx)
         if dur < min_zone_duration:
             continue
@@ -70,7 +75,7 @@ def detect_entry_signals(
 
         nz_area = normalized_zone_area(hist, prior_idx, atr)
 
-        entry_idx = prior_idx + 2
+        entry_idx = i + 1
         if entry_idx >= len(df):
             continue
 
@@ -148,7 +153,7 @@ def run_strategy(
             atr_at_entry=sig["atr_entry"],
         )
 
-        end_idx = min(entry_idx + max_bars_held, n)
+        end_idx = min(entry_idx + max(max_bars_held, 1), n)
         exited = False
 
         for j in range(entry_idx + 1, end_idx):
@@ -212,7 +217,7 @@ def run_strategy(
         "profit_factor": float(abs(wins.sum() / losses.sum())) if len(losses) > 0 and losses.sum() != 0 else float("inf") if len(wins) > 0 else 0.0,
         "avg_win": float(wins.mean()) if len(wins) > 0 else 0.0,
         "avg_loss": float(losses.mean()) if len(losses) > 0 else 0.0,
-        "sharpe": float(pnls.mean() / pnls.std() * np.sqrt(252 * 288)) if len(pnls) > 1 and pnls.std() > 0 else 0.0,
+        "sharpe": float(pnls.mean() / pnls.std(ddof=1) * np.sqrt(252 * 288)) if len(pnls) > 1 and pnls.std() > 0 else 0.0,
         "max_dd": float(_compute_max_dd(pnls)) if len(pnls) > 0 else 0.0,
         "sl_atr": sl_atr,
         "tp_atr": tp_atr,
@@ -374,10 +379,15 @@ def run_divergence_strategy(
             side=side,
             entry_idx=entry_idx,
             prior_sign=sig["prior_sign"],
+            features={
+                "zone_duration": float(sig["zone_duration"]),
+                "divergence_bars": float(sig["divergence_bars"]),
+                "divergence_cum_area": float(sig["divergence_cum_area"]),
+            },
             atr_at_entry=sig["atr_entry"],
         )
 
-        end_idx = min(entry_idx + max_bars_held, n)
+        end_idx = min(entry_idx + max(max_bars_held, 1), n)
         exited = False
 
         for j in range(entry_idx + 1, end_idx):
@@ -457,7 +467,7 @@ def run_divergence_strategy(
         "profit_factor": float(abs(wins.sum() / losses.sum())) if len(losses) > 0 and losses.sum() != 0 else float("inf") if len(wins) > 0 else 0.0,
         "avg_win": float(wins.mean()) if len(wins) > 0 else 0.0,
         "avg_loss": float(losses.mean()) if len(losses) > 0 else 0.0,
-        "sharpe": float(pnls.mean() / pnls.std() * np.sqrt(252 * 288)) if len(pnls) > 1 and pnls.std() > 0 else 0.0,
+        "sharpe": float(pnls.mean() / pnls.std(ddof=1) * np.sqrt(252 * 288)) if len(pnls) > 1 and pnls.std() > 0 else 0.0,
         "max_dd": float(_compute_max_dd(pnls)) if len(pnls) > 0 else 0.0,
         "sl_atr": sl_atr,
         "tp_atr": tp_atr,
@@ -474,6 +484,7 @@ def run_divergence_strategy(
                 "exit_reason": t.exit_reason,
                 "pnl": round(t.pnl, 2),
                 "bars_held": t.bars_held,
+                "features": t.features,
             }
             for t in trades
         ],
@@ -501,9 +512,15 @@ def format_results(r: dict[str, Any]) -> str:
     lines.append(f"Avg Loss:         {r['avg_loss']:>+.2f} pts")
     lines.append(f"Max DD:           {r['max_dd']:.2f} pts")
     lines.append(f"Sharpe (ann):     {r['sharpe']:.2f}")
-    lines.append(f"Params: SL={r['sl_atr']:.1f}ATR, TP={r['tp_atr']:.1f}ATR, "
-                 f"dur<={r['max_duration']}, area>={r['min_total_area']:.1f}, "
-                 f"div>={r['min_divergence_sub_area']:.2f}")
+    if "min_divergence_bars" in r:
+        lines.append(f"Params: SL={r['sl_atr']:.1f}ATR, TP={r['tp_atr']:.1f}ATR, "
+                     f"dur<={r['max_duration']}, "
+                     f"divBars>={r.get('min_divergence_bars', '?')}, "
+                     f"cumDiv>={r.get('min_cumulative_div_area', '?'):.2f}")
+    else:
+        lines.append(f"Params: SL={r['sl_atr']:.1f}ATR, TP={r['tp_atr']:.1f}ATR, "
+                     f"dur<={r['max_duration']}, area>={r.get('min_total_area', 0):.1f}, "
+                     f"div>={r.get('min_divergence_sub_area', 0):.2f}")
 
     if r["n_trades"] > 0:
         reasons: dict[str, int] = {}

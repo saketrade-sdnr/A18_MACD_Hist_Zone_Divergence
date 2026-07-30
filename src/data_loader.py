@@ -29,7 +29,7 @@ LOADERS = {
 def get_data(
     symbol: str = "US30",
     timeframe: str = "M5",
-    lookback_days: int = 90,
+    lookback_days: int | None = None,
     start: str | None = None,
     end: str | None = None,
 ) -> pd.DataFrame:
@@ -53,6 +53,10 @@ def get_data(
         df = df[df.index.notna()]
     df = df.sort_index()
     df = df[~df.index.duplicated(keep="first")]
+
+    if lookback_days and not start:
+        cutoff = df.index.max() - pd.Timedelta(days=lookback_days)
+        df = df[df.index >= cutoff]
 
     return df
 

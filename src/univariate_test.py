@@ -85,17 +85,15 @@ def run_all_tests(
 ) -> dict[str, dict]:
     results = {}
     for fk in FEATURE_KEYS:
-        fk_actual = fk
         if fk == "normalized_zone_area":
-            fk_actual = "normalized_zone_area"
-            if not any(fk_actual in e for e in events):
+            if not any(fk in e for e in events):
                 continue
 
-        vals = [e.get(fk_actual, 0.0) for e in events]
+        vals = [e.get(fk, 0.0) for e in events]
         if all(v == 0.0 for v in vals):
             continue
 
-        results[fk] = run_univariate_test(events, fk_actual, label_key)
+        results[fk] = run_univariate_test(events, fk, label_key)
 
     return results
 

@@ -85,6 +85,26 @@ Tested 15 configs to reduce trade frequency. Best option for lower frequency:
 
 ---
 
+## Audit & Bug Fixes (2025-07-30)
+
+8 bugs fixed across the codebase:
+
+### Critical
+1. **`format_results()` KeyError** — Referenced `r['min_total_area']` and `r['min_divergence_sub_area']` which don't exist in divergence strategy results. Fixed with key-existence branching.
+2. **Zero-crossing detection fails** — `(hist[i] * hist[i-1]) < 0` missed zone boundaries when histogram passes through zero (e.g. 0.5→0→-0.3). Fixed by skipping zero bars and finding the last non-zero bar.
+3. **Off-by-one when `max_bars_held=0`** — Exit index became `entry_idx - 1` (before entry). Fixed with `max(max_bars_held, 1)`.
+
+### Moderate
+4. **`lookback_days` silently ignored** — Parameter accepted but never applied. Fixed by filtering data to `now - lookback_days` when set. Default changed to `None` (no filtering) for backward compat.
+5. **Divergence trades missing features** — `Trade.features` never populated. Fixed by adding zone/divergence metrics to result dict.
+6. **`detect_zone_end_events` fallback uses histogram as price** — `price or histogram` gave meaningless divergence sub-area. Fixed to return `0.0` when price is `None`.
+
+### Minor
+7. **Dead self-assignment in `univariate_test.py`** — Redundant `fk_actual = fk` removed.
+8. **Sharpe uses population std** — `pnls.std()` (ddof=0) changed to `pnls.std(ddof=1)`. Impact negligible at N>10K trades.
+
+---
+
 ## Files
 
 | File | Purpose |

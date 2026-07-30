@@ -55,7 +55,7 @@ def compute_metrics(r: dict) -> dict:
     dd = float((pk - eq).max()) if len(eq) > 0 else 0
     aw = float(wins.mean()) if len(wins) > 0 else 0
     al = float(losses.mean()) if len(losses) > 0 else 0
-    sharpe = float(pnls.mean() / pnls.std() * np.sqrt(252 * 288)) if n > 1 and pnls.std() > 0 else 0
+    sharpe = float(pnls.mean() / pnls.std(ddof=1) * np.sqrt(252 * 288)) if n > 1 and pnls.std() > 0 else 0
     return {
         "n": n,
         "wr": wr,
